@@ -1,0 +1,13 @@
+services:
+  hytale:
+    image: eclipse-temurin:25-jre
+    ports:
+      - "5520:5520/udp"
+    volumes:
+      - ./game_files:/game_files
+      - ./save_files:/save_files
+      - ./machine-id:/etc/machine-id
+    working_dir: /save_files
+    tty: true
+    stdin_open: true
+    command: ["java","-Xmx10G","-XX:AOTCache=/game_files/Server/HytaleServer.aot","-jar", "/game_files/Server/HytaleServer.jar", "--assets","/game_files/Assets.zip"]
